@@ -1,0 +1,41 @@
+@import 'tailwindcss';
+
+/*
+  Breakpoints (mobile-first: unprefixed classes target the smallest phones).
+  Base   0–359    very small Android phones
+  xs     360+     common Android phones (360–412 wide)
+  phone  390+     modern iPhones (390 / 393; Pro Max & Plus 430)
+  sm     640+     large phones in landscape
+  md     768+     tablets portrait
+  lg     1024+    tablets landscape / small laptops
+  xl     1280+    desktops
+  2xl    1536+    large desktops
+*/
+@theme {
+  --breakpoint-xs: 22.5rem; /* 360px */
+  --breakpoint-phone: 24.375rem; /* 390px */
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100svh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Keep content clear of notches, Dynamic Island and gesture bars */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  img,
+  video,
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
+}
